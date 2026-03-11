@@ -183,13 +183,15 @@ body {
    ======================================== */
 .main-layout {
   flex: 1;
-  max-width: 1400px;
+  max-width: 1540px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px 24px;
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 24px;
+  grid-template-columns: 1fr 340px;
+  align-items: start;
+}
+.content-area {
+  padding: 28px 24px;
 }
 
 /* ────────────────
@@ -423,9 +425,23 @@ body {
 /* ========================================
    SIDEBAR
    ======================================== */
-.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.sidebar { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+  background: var(--surface2);
+  border-left: 1px solid var(--border);
+  padding: 28px 24px;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); }
+
 .sidebar-card {
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -435,7 +451,7 @@ body {
   display: flex; align-items: center; gap: 8px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface2);
+  background: var(--surface);
 }
 .sidebar-icon { font-size: 14px; }
 .sidebar-card-header h3 { font-size: 14px; font-weight: 700; }

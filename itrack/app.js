@@ -18,8 +18,8 @@ function initials(name) {
   return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
 }
 
-/** Master IPO dataset */
-const OPEN_IPOS = [
+/** Master IPO dataset (will be updated by API if key is provided) */
+let OPEN_IPOS = [
   {
     id: 'o1', name: 'Azure FinTech', sector: 'FinTech / Financial Services', sectorKey: 'fintech',
     type: 'mainboard', exchange: 'nse', status: 'open',
@@ -64,7 +64,7 @@ const OPEN_IPOS = [
   },
 ];
 
-const LISTED_IPOS = [
+let LISTED_IPOS = [
   { id:'l1', name:'Solaris Tech',     sector:'Technology',     sectorKey:'tech',       type:'mainboard', exchange:'nse', listDate:'Oct 24, 2025', offerPrice:210, listPrice:345,  gain:64.3,  status:'listed' },
   { id:'l2', name:'Quant Systems',    sector:'Technology',     sectorKey:'tech',       type:'sme',       exchange:'bse', listDate:'Oct 21, 2025', offerPrice:75,  listPrice:68,   gain:-9.3,  status:'listed' },
   { id:'l3', name:'Global Health',    sector:'Healthcare',     sectorKey:'healthcare', type:'mainboard', exchange:'bse', listDate:'Oct 18, 2025', offerPrice:530, listPrice:580,  gain:9.4,   status:'listed' },
@@ -77,7 +77,7 @@ const LISTED_IPOS = [
   { id:'l10',name:'ClearSky Finance', sector:'FinTech',        sectorKey:'fintech',    type:'mainboard', exchange:'nse', listDate:'Sep 12, 2025', offerPrice:395, listPrice:435,  gain:10.1,  status:'listed' },
 ];
 
-const UPCOMING_IPOS = [
+let UPCOMING_IPOS = [
   { name:'Velocitas Logistics', size:'₹1,200 Cr', dateRange:'Nov 22 – Nov 25', type:'mainboard', exchange:'nse', sector:'logistics' },
   { name:'NeoBank India',       size:'₹850 Cr',   dateRange:'Nov 28 – Dec 01', type:'mainboard', exchange:'bse', sector:'fintech' },
   { name:'Urban Organic Ltd',   size:'₹24 Cr',    dateRange:'Dec 05 – Dec 07', type:'sme',       exchange:'nse', sector:'consumer' },
@@ -107,12 +107,14 @@ const state = {
 
 // ─── HELPERS ─────────────────────────────────────────────────
 function fmt(num) { return num >= 0 ? `+${num}` : `${num}`; }
-function fmtPct(p) { return num >= 0 ? `+${p}%` : `${p}%`; }
+function fmtPct(p) { return p >= 0 ? `+${p}%` : `${p}%`; }
 
 // ─── RENDER: OPEN IPOs ───────────────────────────────────────
 function renderOpenIpos() {
   const grid  = document.getElementById('openIposGrid');
   const empty = document.getElementById('openEmptyState');
+  if (!grid || !empty) return;
+
   const { filterExchange, filterType, filterSector, searchQuery } = state;
 
   let data = OPEN_IPOS.filter(ipo => {
@@ -176,14 +178,21 @@ function renderOpenIpos() {
 
 // ─── RENDER: RECENTLY LISTED TABLE ───────────────────────────
 function renderListedTable() {
-  const { tablePage, tablePageSize, tableQuery, filterExchange, filterType, filterSector } = state;
   const tbody = document.getElementById('listedTableBody');
+  if (!tbody) return;
+
+  const { tablePage, tablePageSize, tableQuery, filterExchange, filterType, filterSector } = state;
 
   let data = LISTED_IPOS.filter(ipo => {
     if (filterExchange !== 'all' && ipo.exchange !== filterExchange) return false;
     if (filterType     !== 'all' && ipo.type     !== filterType)     return false;
     if (filterSector   !== 'all' && ipo.sectorKey !== filterSector)  return false;
-    if (tableQuery && !ipo.name.toLowerCase().includes(tableQuery) && !ipo.sector.toLowerCase().includes(tableQuery)) return false;
+    if (tableQuery) {
+      const q = tableQuery;
+      const matchName = ipo.name && ipo.name.toLowerCase().includes(q);
+      const matchSector = ipo.sector && ipo.sector.toLowerCase().includes(q);
+      if (!matchName && !matchSector) return false;
+    }
     return true;
   });
 
@@ -194,7 +203,7 @@ function renderListedTable() {
 
   tbody.innerHTML = slice.map(ipo => {
     const gainPos = ipo.gain >= 0;
-    const gainStr = gainPos ? `+${ipo.gain}%` : `${ipo.gain}%`;
+    const gainStr = gainPos ? `+${Number(ipo.gain).toFixed(4)}%` : `${Number(ipo.gain).toFixed(4)}%`;
     return `
     <tr data-id="${ipo.id}" onclick="">
       <td>
@@ -232,6 +241,7 @@ window.gotoPage = function(p) {
 // ─── RENDER: UPCOMING SIDEBAR ─────────────────────────────────
 function renderUpcoming() {
   const list = document.getElementById('upcomingList');
+  if (!list) return;
   list.innerHTML = UPCOMING_IPOS.map(ipo => `
     <div class="upcoming-item">
       <div class="upcoming-date">${ipo.dateRange}</div>
@@ -247,6 +257,7 @@ function renderUpcoming() {
 // ─── RENDER: MARKET NEWS SIDEBAR ─────────────────────────────
 function renderNews() {
   const list = document.getElementById('newsList');
+  if (!list) return;
   list.innerHTML = MARKET_NEWS.map(n => `
     <div class="news-item">
       <div class="news-headline">${n.title}</div>
@@ -256,15 +267,50 @@ function renderNews() {
 
 // ─── RENDER: STATS ────────────────────────────────────────────
 function renderStats() {
-  document.getElementById('statOpenVal').textContent    = OPEN_IPOS.length;
-  document.getElementById('statListedVal').textContent  = LISTED_IPOS.length;
-  // sentiment based on avg gain of recent listings
-  const avg = LISTED_IPOS.slice(0,5).reduce((a,b) => a + b.gain, 0) / 5;
+  const openValEl = document.getElementById('statOpenVal');
+  const listedValEl = document.getElementById('statListedVal');
   const sentEl = document.getElementById('statSentimentVal');
   const badgeEl = document.getElementById('statSentimentBadge');
-  if (avg > 5) { sentEl.textContent = 'Bullish'; badgeEl.className = 'stat-badge badge-green'; badgeEl.textContent = '+' + avg.toFixed(1) + '%'; }
-  else if (avg < -5) { sentEl.textContent = 'Bearish'; badgeEl.className = 'stat-badge badge-red'; badgeEl.textContent = avg.toFixed(1) + '%'; }
-  else { sentEl.textContent = 'Neutral'; badgeEl.className = 'stat-badge badge-amber'; badgeEl.textContent = avg.toFixed(1) + '%'; }
+
+  const { filterExchange, filterType, filterSector } = state;
+  const filteredOpen = OPEN_IPOS.filter(ipo => {
+    if (filterExchange !== 'all' && ipo.exchange !== filterExchange) return false;
+    if (filterType !== 'all' && ipo.type !== filterType) return false;
+    if (filterSector !== 'all' && ipo.sectorKey !== filterSector) return false;
+    return true;
+  });
+  const filteredListed = LISTED_IPOS.filter(ipo => {
+    if (filterExchange !== 'all' && ipo.exchange !== filterExchange) return false;
+    if (filterType !== 'all' && ipo.type !== filterType) return false;
+    if (filterSector !== 'all' && ipo.sectorKey !== filterSector) return false;
+    return true;
+  });
+
+  if (openValEl) openValEl.textContent = filteredOpen.length;
+  if (listedValEl) listedValEl.textContent = filteredListed.length;
+  
+  // sentiment based on avg gain of filtered listings
+  const avg = filteredListed.length > 0 
+    ? filteredListed.slice(0, 5).reduce((a, b) => a + Number(b.gain), 0) / Math.min(filteredListed.length, 5)
+    : 0;
+  
+  if (sentEl && badgeEl) {
+    if (avg > 5) { 
+      sentEl.textContent = 'Bullish'; 
+      badgeEl.className = 'stat-badge badge-green'; 
+      badgeEl.textContent = '+' + avg.toFixed(1) + '%'; 
+    }
+    else if (avg < -5) { 
+      sentEl.textContent = 'Bearish'; 
+      badgeEl.className = 'stat-badge badge-red'; 
+      badgeEl.textContent = avg.toFixed(1) + '%'; 
+    }
+    else { 
+      sentEl.textContent = 'Neutral'; 
+      badgeEl.className = 'stat-badge badge-amber'; 
+      badgeEl.textContent = avg.toFixed(1) + '%'; 
+    }
+  }
 }
 
 // ─── SEARCH ───────────────────────────────────────────────────
@@ -297,15 +343,17 @@ function setupSearch() {
     sugg.classList.add('open');
   });
 
+  const tableInput = document.getElementById('tableSearch');
+  if (tableInput) {
+    tableInput.addEventListener('input', () => {
+      state.tableQuery = tableInput.value.toLowerCase().trim();
+      state.tablePage = 1; // Reset to first page on filter
+      renderListedTable();
+    });
+  }
+
   document.addEventListener('click', e => {
     if (!sugg.contains(e.target) && e.target !== input) sugg.classList.remove('open');
-  });
-
-  // table search
-  document.getElementById('tableSearch').addEventListener('input', e => {
-    state.tableQuery = e.target.value.toLowerCase().trim();
-    state.tablePage  = 1;
-    renderListedTable();
   });
 }
 
@@ -325,12 +373,15 @@ function setupFilters() {
     });
   });
 
-  document.getElementById('sectorFilter').addEventListener('change', e => {
-    state.filterSector = e.target.value;
-    state.tablePage = 1;
-    renderOpenIpos();
-    renderListedTable();
-  });
+  const sectorFilt = document.getElementById('sectorFilter');
+  if (sectorFilt) {
+    sectorFilt.addEventListener('change', e => {
+      state.filterSector = e.target.value;
+      state.tablePage = 1;
+      renderOpenIpos();
+      renderListedTable();
+    });
+  }
 }
 
 // ─── MODAL ───────────────────────────────────────────────────
@@ -369,8 +420,9 @@ function openModal(id) {
   document.body.style.overflow = 'hidden';
 }
 
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
+window.closeModal = function() {
+  const overlay = document.getElementById('modalOverlay');
+  if (overlay) overlay.classList.remove('open');
   document.body.style.overflow = '';
 }
 
@@ -378,7 +430,7 @@ window.applyNow = function(id, e) {
   if (e) e.stopPropagation();
   const ipo = OPEN_IPOS.find(i => i.id === id);
   showToast(`Redirecting to apply for ${ipo ? ipo.name : 'IPO'}…`, 'info');
-  closeModal();
+  window.closeModal();
 };
 
 // ─── REFRESH ─────────────────────────────────────────────────
@@ -432,7 +484,10 @@ function setupNav() {
   });
 
   // Sidebar CTAs
-  document.getElementById('viewCalBtn').addEventListener('click', () => showToast('Full calendar view coming soon!', 'info'));
+  const viewCalBtn = document.getElementById('viewCalBtn');
+  if (viewCalBtn) {
+    viewCalBtn.addEventListener('click', () => showToast('Full calendar view coming soon!', 'info'));
+  }
 }
 
 // CSS for spin animation
@@ -440,8 +495,126 @@ const style = document.createElement('style');
 style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
 document.head.appendChild(style);
 
+// ─── API INTEGRATION ───────────────────────────────────────────
+const INDIAN_API_KEY = 'sk-live-YCK9rZely6s6huPKtanVVRNMPiuHrI7QMyzed2pi'; // <-- paste your indianapi.in key here
+const API_BASE_URL = 'https://stock.indianapi.in/ipo';
+
+function getSectorDetails(name, desc) {
+  const n = (name || "").toLowerCase();
+  const d = (desc || "").toLowerCase();
+  
+  if (n.includes("bank") || n.includes("finance") || n.includes("capital") || n.includes("fintech") || d.includes("bank") || d.includes("finance") || d.includes("fintech")) {
+    return { name: "Fintech", key: "fintech" };
+  }
+  if (n.includes("tech") || n.includes("software") || n.includes("solutions") || n.includes("global") || d.includes("software") || d.includes("solution")) {
+    return { name: "Technology", key: "it" };
+  }
+  if (n.includes("power") || n.includes("energy") || n.includes("solar") || n.includes("gas") || d.includes("energy") || d.includes("solar")) {
+    return { name: "Energy", key: "energy" };
+  }
+  if (n.includes("health") || n.includes("pharma") || n.includes("medical") || n.includes("hospital") || d.includes("health") || d.includes("pharma")) {
+    return { name: "Healthcare", key: "healthcare" };
+  }
+  if (n.includes("logistics") || n.includes("courier") || n.includes("transport") || d.includes("logistics") || d.includes("courier")) {
+    return { name: "Logistics", key: "logistics" };
+  }
+  if (n.includes("retail") || n.includes("consumer") || n.includes("food") || n.includes("lifestyle") || d.includes("consumer") || d.includes("food")) {
+    return { name: "Consumer", key: "consumer" };
+  }
+  if (n.includes("infra") || n.includes("construct") || n.includes("build") || n.includes("estate") || d.includes("infrastructure")) {
+    return { name: "Infrastructure", key: "infrastructure" };
+  }
+  if (n.includes("auto") || n.includes("motor") || n.includes("tire") || d.includes("automotive")) {
+    return { name: "Automotive", key: "automotive" };
+  }
+  
+  return { name: "Various", key: "all" };
+}
+
+async function fetchLiveIPOData() {
+  if (INDIAN_API_KEY === 'YOUR_INDIANAPI_KEY_HERE') {
+    console.warn("API Key not set. Falling back to mock data.");
+    return false; // Key not configured yet
+  }
+
+  try {
+    const response = await fetch(API_BASE_URL, {
+      method: 'GET',
+      headers: { 'X-Api-Key': INDIAN_API_KEY }
+    });
+    
+    if (!response.ok) throw new Error(`API Error: ${response.status}`);
+    const data = await response.json();
+    
+    // Mapping IndianAPI data structure to our app structure
+    if (data && (data.active || data.listed || data.upcoming)) {
+      
+      // Map Active IPOs
+      if (data.active && data.active.length > 0) {
+        OPEN_IPOS = data.active.map((ipo, idx) => {
+          const sd = getSectorDetails(ipo.name || ipo.symbol, ipo.additional_text);
+          return {
+            id: `api-o${idx}`, name: ipo.name || ipo.symbol, sector: sd.name, sectorKey: sd.key,
+            type: ipo.is_sme ? 'sme' : 'mainboard', exchange: ipo.is_sme ? 'bse' : 'nse', status: 'open',
+            priceRange: `₹${ipo.min_price || 0} - ₹${ipo.max_price || 0}`, lotSize: `${ipo.lot_size || 0} Shares`, 
+            gmp: 'N/A', gmpPct: 'N/A', 
+            subscriptionDates: `${ipo.bidding_start_date} - ${ipo.bidding_end_date}`, issueSize: `N/A`,
+            minInvestment: `₹${(ipo.max_price || 0) * (ipo.lot_size || 0)}`,
+            desc: ipo.additional_text || 'Live fetched IPO data.'
+          };
+        });
+      }
+
+      // Map Listed IPOs  
+      if (data.listed && data.listed.length > 0) {
+        LISTED_IPOS = data.listed.map((ipo, idx) => {
+          const sd = getSectorDetails(ipo.name || ipo.symbol, "");
+          return {
+            id: `api-l${idx}`, name: ipo.name || ipo.symbol, type: ipo.is_sme ? 'sme' : 'mainboard', exchange: ipo.is_sme ? 'bse' : 'nse',
+            sector: sd.name, sectorKey: sd.key,
+            listDate: ipo.listing_date || 'N/A', offerPrice: ipo.issue_price || 0, 
+            listPrice: ipo.listing_price || 0, gain: ipo.listing_gains || 0, 
+            status: ipo.listing_gains >= 0 ? 'positive' : 'negative'
+          };
+        });
+      }
+
+      // Map Upcoming IPOs
+      if (data.upcoming && data.upcoming.length > 0) {
+        UPCOMING_IPOS = data.upcoming.map((ipo, idx) => ({
+          id: `api-u${idx}`, name: ipo.name || ipo.symbol,
+          dates: ipo.bidding_start_date ? `Opens ${ipo.bidding_start_date}` : 'Dates TBA',
+          estSize: `N/A`,
+          tag: ipo.is_sme ? 'SME' : 'Mainboard'
+        }));
+      }
+
+      return true;
+    }
+    return false;
+  } catch(err) {
+    console.error("Failed to fetch live IPO data:", err);
+    return false;
+  }
+}
+
 // ─── INIT ─────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  // Modal listeners attached early
+  const modalClose = document.getElementById('modalClose');
+  const modalOverlay = document.getElementById('modalOverlay');
+  if (modalClose) modalClose.addEventListener('click', window.closeModal);
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', e => {
+      if (e.target === modalOverlay) window.closeModal();
+    });
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') window.closeModal(); });
+
+  // Attempt to fetch live data
+  const isLive = await fetchLiveIPOData();
+  if (isLive) console.log("Using LIVE IPO data from IndianAPI.");
+
   renderStats();
   renderOpenIpos();
   renderListedTable();
@@ -452,13 +625,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupRefresh();
   setupNav();
 
-  // modal close
-  document.getElementById('modalClose').addEventListener('click', closeModal);
-  document.getElementById('modalOverlay').addEventListener('click', e => {
-    if (e.target === document.getElementById('modalOverlay')) closeModal();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
   // Welcome toast after short delay
-  setTimeout(() => showToast('✅ Welcome to ITrack – Data loaded from NSE & BSE', 'success'), 800);
+  setTimeout(() => showToast(isLive ? '✅ Live data loaded from IndianAPI' : '✅ Welcome to ITrack – Mock Data Loaded', 'success'), 800);
 });
