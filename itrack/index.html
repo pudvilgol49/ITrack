@@ -119,6 +119,8 @@
             <option value="healthcare">Healthcare</option>
             <option value="logistics">Logistics</option>
             <option value="consumer">Consumer</option>
+            <option value="infrastructure">Infrastructure</option>
+            <option value="automotive">Automotive</option>
           </select>
         </div>
       </div>
@@ -167,6 +169,39 @@
           </table>
         </div>
         <div class="pagination" id="tablePagination"></div>
+      </section>
+
+      <!-- ANALYSIS SECTION -->
+      <section id="analysisSection" class="section page-content" style="display: none;">
+        <div class="analysis-header">
+          <h2>Market Analysis</h2>
+          <p class="subtitle">Insights across sectors and trending performance</p>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-card sector-stats">
+            <h3>Sector Summary</h3>
+            <div id="sectorGrid" class="sector-badge-grid">
+              <!-- Sector cards will be injected here -->
+            </div>
+          </div>
+
+          <div class="analysis-layout">
+            <div class="analysis-card trending-list">
+              <h3>🚀 Top Performing IPOs</h3>
+              <div id="topGainingList" class="stat-list">
+                <!-- Top gainers will be injected here -->
+              </div>
+            </div>
+
+            <div class="analysis-card sector-trending">
+              <h3>🔥 Trending Sectors</h3>
+              <div id="trendingSectorList" class="stat-list">
+                <!-- Trending sectors will be injected here -->
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
     </div>
