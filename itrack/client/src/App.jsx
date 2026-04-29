@@ -13,96 +13,63 @@ const AVATARS_COLORS = [
 ];
 
 function avatarColor(name) {
+  if (!name) return AVATARS_COLORS[0];
   let h = 0; for (let c of name) h = (h * 31 + c.charCodeAt(0)) % AVATARS_COLORS.length;
   return AVATARS_COLORS[h];
 }
 
 function initials(name) {
-  return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  if (!name) return '??';
+  return name.split(' ').slice(0, 2).map(w => w ? w[0] : '').join('').toUpperCase();
 }
 
 // ─── PROFESSIONAL ICONS ──────────────────────────────────────
 const Icons = {
-  Growth: () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  Logo: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+  ),
+  Trend: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
     </svg>
   ),
-  History: () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/>
-    </svg>
-  ),
   Pulse: () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 12h3l3-9 6 18 3-9h3"/>
-    </svg>
-  ),
-  Trending: () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-    </svg>
-  ),
-  Calendar: () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
     </svg>
   ),
-  Newspaper: () => (
+  Matrix: () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
+      <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
     </svg>
   ),
-  Up: () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+  Roadmap: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+  ),
+  Diamond: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3L8 9l3 12"/><path d="M13 3l3 9-3 12"/><path d="M2 9h20"/>
+    </svg>
+  ),
+  Search: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+  ),
+  ArrowUp: () => (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="18 15 12 9 6 15"/>
     </svg>
   ),
-  Down: () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+  ArrowDown: () => (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="6 9 12 15 18 9"/>
     </svg>
-  ),
-  Launch: () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-    </svg>
   )
-};
-
-// ─── CUSTOM CHART COMPONENTS ─────────────────────────────────
-
-const renderActiveShape = (props) => {
-  const RADIAN = Math.PI / 180;
-  const { cx, cy, midAngle, innerRadius, outerRadius, startAngle, endAngle, fill, payload, percent, value } = props;
-  const sin = Math.sin(-RADIAN * midAngle);
-  const cos = Math.cos(-RADIAN * midAngle);
-  const sx = cx + (outerRadius + 10) * cos;
-  const sy = cy + (outerRadius + 10) * sin;
-  const mx = cx + (outerRadius + 30) * cos;
-  const my = cy + (outerRadius + 30) * sin;
-  const ex = mx + (cos >= 0 ? 1 : -1) * 22;
-  const ey = my;
-  const textAnchor = cos >= 0 ? 'start' : 'end';
-
-  return (
-    <g>
-      <text x={cx} y={cy} dy={-8} textAnchor="middle" fill="#F1F5F9" style={{ fontSize: '14px', fontWeight: 'bold' }}>{payload.name}</text>
-      <text x={cx} y={cy} dy={14} textAnchor="middle" fill="#94A3B8" style={{ fontSize: '12px' }}>{`${value} IPOs`}</text>
-      <Sector
-        cx={cx} cy={cy}
-        innerRadius={innerRadius} outerRadius={outerRadius}
-        startAngle={startAngle} endAngle={endAngle}
-        fill={fill}
-      />
-      <Sector
-        cx={cx} cy={cy}
-        startAngle={startAngle} endAngle={endAngle}
-        innerRadius={outerRadius + 6} outerRadius={outerRadius + 10}
-        fill={fill}
-      />
-    </g>
-  );
 };
 
 const PremiumTooltip = ({ active, payload, label }) => {
@@ -113,12 +80,9 @@ const PremiumTooltip = ({ active, payload, label }) => {
         <div className="tooltip-body">
           {payload.map((p, i) => (
             <div key={i} className="tooltip-row">
-              <span className="dot" style={{ background: p.color || p.primaryFill || p.fill || '#3B82F6' }}></span>
-              <span className="label">{p.name || 'Value'}:</span>
-              <span className="value">
-                {typeof p.value === 'number' ? (p.value % 1 === 0 ? p.value.toLocaleString() : p.value.toFixed(1)) : p.value}
-                {p.unit || ''}
-              </span>
+              <span className="dot" style={{ background: p.color || p.primaryFill || p.fill }}></span>
+              <span className="label">{p.name}:</span>
+              <span className="value">{typeof p.value === 'number' ? p.value.toLocaleString() : p.value}{p.unit || ''}</span>
             </div>
           ))}
         </div>
@@ -155,6 +119,23 @@ const App = () => {
   const [toast, setToast] = useState({ show: false, message: '', type: '' });
   const [refreshing, setRefreshing] = useState(false);
 
+  // Profile State with Local Persistence
+  const [profile, setProfile] = useState(() => {
+    const saved = localStorage.getItem('itrack_profile');
+    return saved ? JSON.parse(saved) : {
+      name: 'Alpha Investor',
+      email: 'investor@itrack.ai',
+      avatar: '#3B82F6',
+      capacity: '2-10L',
+      risk: 'Moderate',
+      sectors: ['Tech', 'Fintech']
+    };
+  });
+
+  useEffect(() => {
+    localStorage.setItem('itrack_profile', JSON.stringify(profile));
+  }, [profile]);
+
   // ─── FETCHING ────────────────────────────────────────────────
   const fetchData = async () => {
     try {
@@ -164,10 +145,18 @@ const App = () => {
         fetch('/api/market/indices'),
         fetch('/api/market/trending')
       ]);
-      setIpos(await iposRes.json());
-      setNews(await newsRes.json());
-      setMarketData(await marketRes.json());
-      setTrendingStocks(await trendingRes.json());
+      const rawIpos = await iposRes.json();
+      setIpos(Array.isArray(rawIpos) ? rawIpos : (rawIpos.value || rawIpos.data || []));
+      
+      const rawNews = await newsRes.json();
+      setNews(Array.isArray(rawNews) ? rawNews : (rawNews.value || rawNews.data || []));
+      
+      const rawMarket = await marketRes.json();
+      setMarketData(rawMarket.value || rawMarket.data || rawMarket);
+      
+      const rawTrending = await trendingRes.json();
+      setTrendingStocks(Array.isArray(rawTrending) ? rawTrending : (rawTrending.value || rawTrending.data || []));
+      
       setLoading(false);
     } catch (err) {
       console.error('Fetch error:', err);
@@ -177,7 +166,7 @@ const App = () => {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [filters.type, filters.status]);
 
   // ─── ACTIONS ─────────────────────────────────────────────────
   const showToast = (message, type = '') => {
@@ -206,19 +195,12 @@ const App = () => {
 
   const applyNow = (ipo, e) => {
     if (e) e.stopPropagation();
-    showToast(`Opening Official Tracker for ${ipo.name}…`, 'info');
+    showToast(`Redirecting to portal for ${ipo.name}…`, 'success');
     const applyUrl = ipo.exchange === 'nse' 
-      ? 'https://www.nseindia.com/market-data/public-issues' 
-      : 'https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&type=IPO';
+      ? 'https://www.nseindia.com/market-data/ipo-tracker' 
+      : 'https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx';
     window.open(applyUrl, '_blank');
-  };
-
-  const goToAnalysis = (ipo, e) => {
-    if (e) e.stopPropagation();
-    setActiveTab('analysis');
     closeModal();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    showToast(`Loading Intelligence for ${ipo.name}…`, 'success');
   };
 
   // ─── DATA PROCESSING ─────────────────────────────────────────
@@ -275,19 +257,14 @@ const App = () => {
       <header className="site-header">
         <div className="header-inner">
           <a href="#" className="logo" onClick={() => setActiveTab('dashboard')}>
-            <div className="logo-icon">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <rect width="18" height="18" rx="4" fill="#3B82F6"/>
-                <path d="M4 13L7 8L10 11L13 5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+            <div className="logo-icon" style={{ background: 'var(--blue)' }}>
+              <Icons.Logo />
             </div>
             <span className="logo-text">ITrack</span>
           </a>
 
           <div className="search-wrapper">
-            <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-            </svg>
+            <span className="search-icon"><Icons.Search /></span>
             <input 
               type="text" 
               className="search-input" 
@@ -309,7 +286,14 @@ const App = () => {
                 <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
               </svg>
             </button>
-            <button className="avatar-btn">PK</button>
+            <button 
+              className="avatar-btn" 
+              style={{ background: profile.avatar }} 
+              onClick={() => setActiveTab('profile')}
+              title="View Profile"
+            >
+              {initials(profile.name)}
+            </button>
           </div>
         </div>
       </header>
@@ -365,7 +349,7 @@ const App = () => {
               </div>
 
               <section className="section">
-                <div className="section-header"><div className="section-title"><span className="section-icon" style={{ color: 'var(--blue)' }}><Icons.Growth /></span><h2>Market Opportunities</h2></div></div>
+                <div className="section-header"><div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Diamond /></div><h2>Open IPOs</h2></div></div>
                 <div className="ipo-grid">
                   {filteredOpen.map((ipo, i) => (
                     <div key={ipo.id} className="ipo-card" onClick={() => openModal(ipo)} style={{ animationDelay: `${i * 0.05}s` }}>
@@ -382,7 +366,7 @@ const App = () => {
                       </div>
                       <div className="ipo-footer">
                         <div className="gmp gmp-pos">{ipo.gmpPct > 0 ? `+${ipo.gmpPct}% Prem.` : 'TBD'}</div>
-                        <button className="apply-btn" onClick={(e) => goToAnalysis(ipo, e)}>Analyze</button>
+                        <button className="apply-btn" onClick={(e) => applyNow(ipo, e)}>Analyze</button>
                       </div>
                     </div>
                   ))}
@@ -391,7 +375,7 @@ const App = () => {
 
               <section className="section">
                 <div className="section-header">
-                  <div className="section-title"><span className="section-icon" style={{ color: 'var(--blue)' }}><Icons.History /></span><h2>Listing Intelligence</h2></div>
+                  <div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Roadmap /></div><h2>Listing History</h2></div>
                   <div style={{ marginLeft: 'auto' }}>
                     <input 
                       type="text" 
@@ -405,49 +389,19 @@ const App = () => {
                 </div>
                 <div className="table-wrapper">
                   <table className="ipo-table">
-                    <thead><tr><th>Company</th><th>Listing</th><th>Offer</th><th>Current</th><th>Subscription</th><th>Direct Gain</th></tr></thead>
+                    <thead><tr><th>Company</th><th>Listing</th><th>Offer</th><th>Current</th><th>Direct Gain</th></tr></thead>
                     <tbody>
                       {currentPageIpos.map(ipo => (
                         <tr key={ipo.id} onClick={() => openModal(ipo)} style={{ cursor: 'pointer' }}>
-                          <td><div className="td-company">{ipo.name}</div><div className="td-sub">{ipo.exchange.toUpperCase()} • {ipo.type}</div></td>
-                          <td className="td-mono">{ipo.listDate}</td>
-                          <td className="td-mono">₹{ipo.offerPrice}</td>
-                          <td className="td-mono">₹{ipo.listPrice}</td>
-                          <td className="td-mono">{ipo.subscriptionRate}x</td>
-                          <td className={ipo.gain >= 0 ? 'td-gain-pos' : 'td-gain-neg'}>{ipo.gain >= 0 ? '+' : ''}{ipo.gain}%</td>
+                          <td><div className="td-company">{ipo.name || 'Unknown'}</div><div className="td-sub">{(ipo.exchange || '').toUpperCase()} • {ipo.type || 'N/A'}</div></td>
+                          <td className="td-mono">{ipo.listDate || 'TBD'}</td>
+                          <td className="td-mono">₹{ipo.offerPrice || '0'}</td>
+                          <td className="td-mono">₹{ipo.listPrice || '0'}</td>
+                          <td className={(ipo.gain || 0) >= 0 ? 'td-gain-pos' : 'td-gain-neg'}>{(ipo.gain || 0) >= 0 ? '+' : ''}{ipo.gain || 0}%</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  
-                  {/* PAGINATION CONTROLS */}
-                  <div className="pagination">
-                    <button 
-                      className="page-btn" 
-                      onClick={() => setTableState({ ...tableState, page: Math.max(1, tableState.page - 1) })}
-                      disabled={tableState.page === 1}
-                    >
-                      &larr; Prev
-                    </button>
-                    
-                    {[...Array(pages)].map((_, i) => (
-                      <button 
-                        key={i} 
-                        className={`page-btn ${tableState.page === i + 1 ? 'active' : ''}`}
-                        onClick={() => setTableState({ ...tableState, page: i + 1 })}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-                    
-                    <button 
-                      className="page-btn" 
-                      onClick={() => setTableState({ ...tableState, page: Math.min(pages, tableState.page + 1) })}
-                      disabled={tableState.page === pages}
-                    >
-                      Next &rarr;
-                    </button>
-                  </div>
                 </div>
               </section>
             </>
@@ -457,7 +411,7 @@ const App = () => {
           {activeTab === 'markets' && (
             <div className="fade-in">
               <section className="section">
-                <div className="section-header"><div className="section-title"><span className="section-icon" style={{ color: 'var(--blue)' }}><Icons.Pulse /></span><h2>Market Performance</h2></div></div>
+                <div className="section-header"><div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Trend /></div><h2>Market Indices</h2></div></div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px' }}>
                    {/* NIfty 50 */}
                    <div className="stat-card" style={{ height: '320px' }}>
@@ -505,14 +459,14 @@ const App = () => {
               </section>
 
               <section className="section">
-                <div className="section-header"><div className="section-title"><span className="section-icon" style={{ color: 'var(--blue)' }}><Icons.Trending /></span><h2>Alpha Movers</h2></div></div>
+                <div className="section-header"><div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Pulse /></div><h2>Trending Alpha Stocks</h2></div></div>
                 <div className="ipo-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
                   {trendingStocks.map(stock => (
                     <div key={stock.symbol} className="stat-card" style={{ padding: '20px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                         <div>
                           <div className="stat-label" style={{ fontWeight: '800', color: '#F1F5F9' }}>{stock.symbol}</div>
-                          <div className="stat-value" style={{ fontSize: '20px', margin: '4px 0' }}>₹{stock.price} <span className={stock.status === 'up' ? 'td-gain-pos' : 'td-gain-neg'} style={{ fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>{stock.status === 'up' ? <Icons.Up /> : <Icons.Down />}{Math.abs(stock.change)}%</span></div>
+                          <div className="stat-value" style={{ fontSize: '20px', margin: '4px 0' }}>₹{stock.price} <span className={stock.status === 'up' ? 'td-gain-pos' : 'td-gain-neg'} style={{ fontSize: '12px' }}>{stock.status === 'up' ? '▲' : '▼'}{Math.abs(stock.change)}%</span></div>
                         </div>
                         <span className="status-badge" style={{ background: 'rgba(59,130,246,0.1)', color: '#3B82F6', fontSize: '10px' }}>{stock.reason}</span>
                       </div>
@@ -527,101 +481,273 @@ const App = () => {
           {/* ANALYSIS TAB */}
           {activeTab === 'analysis' && (
             <div className="fade-in">
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '24px' }}>
-                <div className="stat-card" style={{ height: '380px' }}>
-                   <div className="stat-label">Sector Intelligence Wheel</div>
-                   <div style={{ height: '300px' }}>
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          activeIndex={activeIndex}
-                          activeShape={renderActiveShape}
-                          data={sectorData}
-                          innerRadius={60}
-                          outerRadius={90}
-                          dataKey="value"
-                          onMouseEnter={onPieEnter}
-                          stroke="none"
-                        >
-                          {sectorData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip content={<PremiumTooltip />} />
-                      </PieChart>
-                    </ResponsiveContainer>
-                   </div>
-                   <div style={{ fontSize: '11px', color: '#64748B', textAlign: 'center', marginTop: '10px' }}>
-                     Distribution of IPO listings across various industry sectors.
-                   </div>
+              <section className="section">
+                <div className="section-header">
+                  <div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Diamond /></div><h2>IPO Intelligence Dashboard</h2></div>
+                </div>
+                
+                <div className="analysis-grid">
+                  {/* GMP TREND MODULE */}
+                  <div className="glass-card">
+                    <div className="module-header">
+                      <div className="module-title">
+                        <div className="module-icon"><Icons.Trend /></div>
+                        <span>Grey Market Premium (GMP) Trend</span>
+                      </div>
+                      <span className="badge-green">+42.5% Expectation</span>
+                    </div>
+                    <div style={{ height: '200px' }}>
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={[
+                          { date: 'T-7', gmp: 45 }, { date: 'T-6', gmp: 52 }, 
+                          { date: 'T-5', gmp: 48 }, { date: 'T-4', gmp: 65 }, 
+                          { date: 'T-3', gmp: 72 }, { date: 'T-2', gmp: 68 }, { date: 'T-1', gmp: 85 }
+                        ]}>
+                          <defs>
+                            <linearGradient id="gmpGradient" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3}/>
+                              <stop offset="95%" stopColor="#3B82F6" stopOpacity={0}/>
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                          <XAxis dataKey="date" fontSize={11} stroke="#64748B" />
+                          <YAxis fontSize={11} stroke="#64748B" unit="₹" />
+                          <Tooltip content={<PremiumTooltip />} />
+                          <Area type="monotone" dataKey="gmp" stroke="#3B82F6" strokeWidth={3} fillOpacity={1} fill="url(#gmpGradient)" />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="td-sub" style={{ marginTop: '12px', textAlign: 'center' }}>Projected listing gain based on current unofficial market sentiment.</div>
+                  </div>
+
+                  {/* SUBSCRIPTION METER */}
+                  <div className="glass-card">
+                    <div className="module-header">
+                      <div className="module-title">
+                        <div className="module-icon"><Icons.Pulse /></div>
+                        <span>Real-time Subscription Pulse</span>
+                      </div>
+                      <span className="badge-amber">Subscription Closing Soon</span>
+                    </div>
+                    <div className="sub-meter-container">
+                      {[
+                        { label: 'Retail', val: 12.4, color: '#10B981' },
+                        { label: 'QIB', val: 4.2, color: '#3B82F6' },
+                        { label: 'HNI/NII', val: 8.9, color: '#F59E0B' }
+                      ].map((item, idx) => (
+                        <div key={idx} className="sub-meter-item">
+                          <div className="ring-wrap" title={`${item.val}x Subscribed`}>
+                            <svg className="ring-svg" width="80" height="80">
+                              <circle className="ring-bg" cx="40" cy="40" r="34" />
+                              <circle 
+                                className="ring-fill" cx="40" cy="40" r="34" 
+                                style={{ stroke: item.color, strokeDasharray: `${item.val * 10}, 213` }} 
+                              />
+                            </svg>
+                            <div className="ring-text">{item.val}x</div>
+                          </div>
+                          <span className="sub-label">{item.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="td-sub" style={{ marginTop: '16px', textAlign: 'center' }}>Demand intensity tracking across major investor categories.</div>
+                  </div>
+
+                  {/* PEER MATRIX */}
+                  <div className="glass-card" style={{ gridColumn: 'span 2' }}>
+                    <div className="module-header">
+                      <div className="module-title">
+                        <div className="module-icon"><Icons.Matrix /></div>
+                        <span>Competitive Peer Matrix (Screener View)</span>
+                      </div>
+                    </div>
+                    <table className="matrix-table">
+                      <thead>
+                        <tr>
+                          <th>Company Name</th>
+                          <th>P/E Ratio</th>
+                          <th>ROE (%)</th>
+                          <th>Net Profit Margin</th>
+                          <th>Market Cap</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[
+                          { name: 'Current IPO (Target)', pe: '24.2', roe: '18.4', margin: '12.5%', cap: '₹2,400 Cr', current: true },
+                          { name: 'Zomato Ltd.', pe: '88.1', roe: '4.2', margin: '3.1%', cap: '₹1.5L Cr' },
+                          { name: 'Info Edge', pe: '42.5', roe: '14.8', margin: '15.2%', cap: '₹62K Cr' },
+                          { name: 'Indiamart', pe: '31.2', roe: '22.1', margin: '24.8%', cap: '₹18K Cr' }
+                        ].map((row, i) => (
+                          <tr key={i} className="matrix-row" style={row.current ? { borderLeft: '3px solid #3B82F6' } : {}}>
+                            <td><span className="matrix-name">{row.name}</span></td>
+                            <td><span className="matrix-val">{row.pe}</span></td>
+                            <td><span className="matrix-val">{row.roe}</span></td>
+                            <td><span className="matrix-val">{row.margin}</span></td>
+                            <td><span className="matrix-val">{row.cap}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* ROADMAP / TIMELINE */}
+                  <div className="glass-card" style={{ gridColumn: 'span 2' }}>
+                    <div className="module-header">
+                      <div className="module-title">
+                        <div className="module-icon"><Icons.Roadmap /></div>
+                        <span>Final Issue Roadmap</span>
+                      </div>
+                    </div>
+                    <div className="roadmap-container">
+                      <div className="roadmap-line"></div>
+                      <div className="roadmap-progress" style={{ width: '40%' }}></div>
+                      {[
+                        { label: 'Issue Opens', date: 'Apr 12', active: true },
+                        { label: 'Issue Closes', date: 'Apr 16', active: true },
+                        { label: 'Allotment', date: 'Apr 21', active: false },
+                        { label: 'Refunds', date: 'Apr 22', active: false },
+                        { label: 'Listing', date: 'Apr 24', active: false }
+                      ].map((step, idx) => (
+                        <div key={idx} className={`roadmap-step ${step.active ? 'step-active' : ''}`}>
+                          <div className="step-label">{step.label}</div>
+                          <div className="step-dot"></div>
+                          <div className="step-date">{step.date}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* PROFILE TAB */}
+          {activeTab === 'profile' && (
+            <div className="fade-in">
+              <section className="section">
+                <div className="section-header">
+                  <div className="section-title"><div className="module-icon" style={{ background: 'transparent' }}><Icons.Diamond /></div><h2>User Profile & Personalization</h2></div>
                 </div>
 
-                <div className="stat-card" style={{ height: '380px' }}>
-                   <div className="stat-label">Market Performance Matrix</div>
-                   <div style={{ height: '300px', marginTop: '20px' }}>
-                    <ResponsiveContainer width="100%" height="100%">
-                      <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                        <XAxis type="number" dataKey="subs" name="Subscription" unit="x" stroke="#64748B" fontSize={11} label={{ value: 'Subscription (x)', position: 'insideBottom', offset: -10, fill: '#64748B', fontSize: 10 }} />
-                        <YAxis type="number" dataKey="gain" name="Gain" unit="%" stroke="#64748B" fontSize={11} label={{ value: 'Listing Gain (%)', angle: -90, position: 'insideLeft', fill: '#64748B', fontSize: 10 }} />
-                        <ZAxis type="number" dataKey="mcap" range={[50, 400]} />
-                        <Tooltip content={<PremiumTooltip />} />
-                        <Scatter name="IPOs" data={scatterData} fill="#3B82F6">
-                          {scatterData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.gain > 20 ? '#10B981' : (entry.gain < 0 ? '#EF4444' : '#3B82F6')} />
-                          ))}
-                        </Scatter>
-                      </ScatterChart>
-                    </ResponsiveContainer>
-                   </div>
-                   <div style={{ fontSize: '11px', color: '#64748B', textAlign: 'center', marginTop: '10px' }}>
-                     Size of bubble represents Market Cap. X: Demand, Y: Performance.
-                   </div>
-                </div>
-              </div>
+                <div className="profile-grid">
+                  <aside className="profile-sidebar">
+                    <div className="glass-card profile-hero">
+                      <div className="large-avatar" style={{ background: profile.avatar }}>
+                        {initials(profile.name)}
+                        <div className="edit-avatar-hint" onClick={() => {
+                          const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+                          const next = colors[(colors.indexOf(profile.avatar) + 1) % colors.length];
+                          setProfile({...profile, avatar: next});
+                        }}>🎨</div>
+                      </div>
+                      <h2 style={{ marginBottom: '4px' }}>{profile.name}</h2>
+                      <p className="td-sub">{profile.email}</p>
+                    </div>
 
-              <div className="stat-card" style={{ height: '400px', marginBottom: '24px' }}>
-                <div className="stat-label">Subscription Alpha Analysis</div>
-                <div style={{ height: '320px', marginTop: '20px' }}>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={scatterData.sort((a,b) => b.subs - a.subs).slice(0, 10)} margin={{ bottom: 40 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
-                      <XAxis dataKey="name" stroke="#64748B" fontSize={10} tick={{ fill: '#64748B' }} angle={-25} textAnchor="end" interval={0} />
-                      <YAxis yAxisId="left" orientation="left" stroke="#3B82F6" name="Subscription" label={{ value: 'Sub. (x)', angle: -90, position: 'insideLeft', fill: '#3B82F6', fontSize: 10 }} />
-                      <YAxis yAxisId="right" orientation="right" stroke="#10B981" name="Gain %" label={{ value: 'Gain (%)', angle: 90, position: 'insideRight', fill: '#10B981', fontSize: 10 }} />
-                      <Tooltip content={<PremiumTooltip />} />
-                      <Legend verticalAlign="top" height={36}/>
-                      <Bar yAxisId="left" dataKey="subs" name="Subscription (x)" fill="#3B82F6" radius={[4, 4, 0, 0]} />
-                      <Bar yAxisId="right" dataKey="gain" name="Listing Gain (%)" fill="#10B981" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                    <div className="glass-card" style={{ padding: '20px' }}>
+                      <div className="stat-label" style={{ marginBottom: '12px' }}>Personalization Status</div>
+                      <div className="td-gain-pos" style={{ fontSize: '12px', fontWeight: '600' }}>Active & Synced</div>
+                      <div className="td-sub" style={{ marginTop: '8px' }}>Your preferences are being used to curate upcoming IPO opportunities.</div>
+                    </div>
+                  </aside>
+
+                  <main className="form-section">
+                    <div className="glass-card settings-group">
+                      <h3 style={{ fontSize: '14px', marginBottom: '8px' }}>Personal Information</h3>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label className="input-label">Full Name</label>
+                          <input 
+                            type="text" className="modern-input" value={profile.name} 
+                            onChange={(e) => setProfile({...profile, name: e.target.value})} 
+                          />
+                        </div>
+                        <div className="form-field">
+                          <label className="input-label">Email Address</label>
+                          <input 
+                            type="email" className="modern-input" value={profile.email} 
+                            onChange={(e) => setProfile({...profile, email: e.target.value})} 
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="glass-card settings-group">
+                      <h3 style={{ fontSize: '14px', marginBottom: '8px' }}>Investment Personalizer</h3>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label className="input-label">Investment Capacity</label>
+                          <select 
+                            className="modern-select" value={profile.capacity}
+                            onChange={(e) => setProfile({...profile, capacity: e.target.value})}
+                          >
+                            <option value="&lt;2L">Retail (&lt; ₹2 Lakhs)</option>
+                            <option value="2-10L">HNI (₹2 - ₹10 Lakhs)</option>
+                            <option value="&gt;10L">Institutional (&gt; ₹10 Lakhs)</option>
+                          </select>
+                        </div>
+                        <div className="form-field">
+                          <label className="input-label">Risk Appetite</label>
+                          <select 
+                            className="modern-select" value={profile.risk}
+                            onChange={(e) => setProfile({...profile, risk: e.target.value})}
+                          >
+                            <option value="Conservative">Conservative (Fixed Returns)</option>
+                            <option value="Moderate">Moderate (Listing Gains)</option>
+                            <option value="Aggressive">Aggressive (Long Term)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="form-field" style={{ marginTop: '8px' }}>
+                        <label className="input-label">Preferred IPO Sectors</label>
+                        <div className="interest-chips">
+                          {['Tech', 'Fintech', 'Pharma', 'Energy', 'Consumer', 'Auto'].map(sec => (
+                            <button 
+                              key={sec} 
+                              className={`interest-chip ${profile.sectors.includes(sec) ? 'active' : ''}`}
+                              onClick={() => {
+                                const newSectors = profile.sectors.includes(sec) 
+                                  ? profile.sectors.filter(s => s !== sec)
+                                  : [...profile.sectors, sec];
+                                setProfile({...profile, sectors: newSectors});
+                              }}
+                            >
+                              {sec}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button className="save-profile-btn" onClick={() => {
+                      showToast('Profile Updated Successfully!', 'success');
+                    }}>Update Intelligence Profile</button>
+                  </main>
                 </div>
-                <div style={{ fontSize: '11px', color: '#64748B', textAlign: 'center', marginTop: '10px' }}>
-                  Correlation between investor demand (blue) and listing day performance (green).
-                </div>
-              </div>
+              </section>
             </div>
           )}
         </div>
 
         <aside className="sidebar">
           <div className="sidebar-card">
-            <div className="sidebar-card-header"><span className="sidebar-icon" style={{ color: 'var(--blue)' }}><Icons.Calendar /></span><h3>Upcoming Pipeline</h3></div>
+            <div className="sidebar-card-header"><div className="module-icon" style={{ background: 'transparent', width: '20px', height: '20px' }}><Icons.Roadmap /></div><h3>Pipeline</h3></div>
             <div className="upcoming-list">
               {upcomingIpos.map(ipo => (
                 <div key={ipo.id} className="upcoming-item" onClick={() => openModal(ipo)} style={{ cursor: 'pointer' }}>
                   <div className="upcoming-date">{ipo.subscriptionDates}</div>
                   <div className="upcoming-name">{ipo.name}</div>
                   <div className="upcoming-tags">
-                    <span className={`upcoming-tag type-${ipo.type}`}>{ipo.type.toUpperCase()}</span>
-                    <span className={`upcoming-tag tag-${ipo.exchange}`}>{ipo.exchange.toUpperCase()}</span>
+                    <span className={`upcoming-tag type-${ipo.type || 'unknown'}`}>{(ipo.type || '').toUpperCase()}</span>
+                    <span className={`upcoming-tag tag-${ipo.exchange || 'unknown'}`}>{(ipo.exchange || '').toUpperCase()}</span>
                   </div>
                 </div>
               ))}
             </div>
           </div>
           <div className="sidebar-card">
-            <div className="sidebar-card-header"><span className="sidebar-icon" style={{ color: 'var(--blue)' }}><Icons.Newspaper /></span><h3>Market Intelligence</h3></div>
+            <div className="sidebar-card-header"><div className="module-icon" style={{ background: 'transparent', width: '20px', height: '20px' }}><Icons.Pulse /></div><h3>Market Pulse</h3></div>
             <div className="news-list">
               {news.slice(0, 5).map((item, i) => (
                 <div key={i} className="news-item">
@@ -643,11 +769,11 @@ const App = () => {
               <div className="modal-ipo-header">
                 <div className="modal-avatar" style={{ background: avatarColor(selectedIpo.name) }}>{initials(selectedIpo.name)}</div>
                 <div>
-                  <div className="modal-company">{selectedIpo.name}</div>
-                  <div className="modal-sector">{selectedIpo.sector} • {selectedIpo.type.toUpperCase()}</div>
+                  <div className="modal-company">{selectedIpo.name || 'Unknown Company'}</div>
+                  <div className="modal-sector">{selectedIpo.sector || 'Various'} • {(selectedIpo.type || '').toUpperCase()}</div>
                 </div>
                 <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                  <span className={`status-badge status-${selectedIpo.status}`}>{selectedIpo.status.toUpperCase()}</span>
+                  <span className={`status-badge status-${selectedIpo.status || 'unknown'}`}>{(selectedIpo.status || '').toUpperCase()}</span>
                 </div>
               </div>
               
@@ -670,15 +796,8 @@ const App = () => {
                 <strong>Overview:</strong> {selectedIpo.desc}
               </div>
 
-               {selectedIpo.status === 'open' && (
-                <div style={{ display: 'flex', gap: '10px' }}>
-                  <button className="modal-apply" onClick={(e) => goToAnalysis(selectedIpo, e)} style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                    <Icons.Launch /> <span>Run Analysis Intelligence</span>
-                  </button>
-                  <button className="modal-apply" onClick={(e) => applyNow(selectedIpo, e)} style={{ flex: 1, background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', color: 'var(--text2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                    <Icons.Launch /> <span style={{ fontSize: '12px' }}>Official Portal</span>
-                  </button>
-                </div>
+              {selectedIpo.status === 'open' && (
+                <button className="modal-apply" onClick={(e) => applyNow(selectedIpo, e)}>🚀 Fast Apply</button>
               )}
             </div>
           </div>
